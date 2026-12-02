@@ -1,0 +1,16 @@
+{
+  "name": "안전ON 현장상담",
+  "short_name": "안전ON상담",
+  "description": "현장 1차 상담 체크리스트 입력 · 오프라인 저장 · PDF 출력 (MVP v0.1.4)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#1B2A4A",
+  "theme_color": "#1B2A4A",
+  "lang": "ko",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

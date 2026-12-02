@@ -1,0 +1,62 @@
+/* print.css — A4 PDF 출력(브라우저 인쇄).
+   알려진 제한사항: Chrome 인쇄 엔진은 CSS Paged Media의 @page 여백상자(counter(page))를
+   지원하지 않아, 자동 페이지 번호는 완전히 보장되지 않는다(변경이력/알려진 제한사항 참고).
+   2단계에서 PDF 라이브러리를 도입하면 정확한 페이지 번호를 넣을 수 있다. */
+
+@page {
+  size: A4;
+  margin: 18mm 15mm;
+}
+
+body:not(.printing) #print-area { display: none; }
+
+body.printing {
+  background: #fff;
+}
+body.printing #print-area {
+  display: block;
+}
+
+#print-area {
+  font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  color: #000;
+  font-size: 11pt;
+  line-height: 1.5;
+}
+
+#print-area .print-header { border-bottom: 2px solid #1B2A4A; padding-bottom: 8px; margin-bottom: 10px; }
+#print-area .print-logo { font-weight: 700; color: #1B2A4A; font-size: 10pt; }
+#print-area .print-version { color: #666; font-weight: 400; }
+#print-area h1 { font-size: 16pt; margin: 4px 0; }
+#print-area .print-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 9pt; color: #333; }
+
+#print-area .print-disclaimer {
+  font-size: 9pt;
+  color: #C6333B;
+  border: 1px solid #C6333B;
+  padding: 6px 10px;
+  margin-bottom: 14px;
+  background: #FFF4F4;
+}
+
+#print-area h2 { font-size: 12pt; margin: 16px 0 6px; border-left: 4px solid #E8641A; padding-left: 8px; }
+
+#print-area .print-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+#print-area .print-table th, #print-area .print-table td {
+  border: 1px solid #999; padding: 5px 8px; font-size: 10pt; text-align: left; vertical-align: top;
+}
+#print-area .print-table th { width: 32%; background: #F4F5F7; font-weight: 600; }
+#print-area .print-table.legal th { width: 20%; }
+#print-area .print-table tr.unconfirmed { background: #FFF8E6; }
+
+#print-area .print-footer {
+  margin-top: 16px; font-size: 8pt; color: #666; border-top: 1px solid #ccc; padding-top: 6px;
+}
+
+/* 매 페이지 하단 고지문 반복(Chrome 인쇄에서 position:fixed는 페이지마다 다시 그려짐) */
+#print-area .print-disclaimer.repeat {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
