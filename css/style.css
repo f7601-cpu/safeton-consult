@@ -81,6 +81,11 @@ body.printing > *:not(#print-area) { display: none !important; }
   border-radius: 8px; padding: 12px 16px; margin: 0 0 14px; font-size: 14px;
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
 }
+/* v0.1.5(긴급수정) — 위 .conflict-banner가 display:flex를 지정하고 있어, 브라우저 기본
+   스타일인 [hidden]{display:none}보다 "작성자 스타일시트"가 항상 우선 적용되는 CSS 규칙상
+   JS가 banner.hidden = true로 숨겨도 실제로는 계속 보이는 문제가 있었다(충돌이 전혀 없는데도
+   배너가 항상 떠 있던 것처럼 보인 원인). [hidden] 쪽에 더 높은 우선순위를 명시로 부여해 고친다. */
+.conflict-banner[hidden] { display: none; }
 .conflict-banner p { margin: 0; font-weight: 600; }
 
 .consult-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
